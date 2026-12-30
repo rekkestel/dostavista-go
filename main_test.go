@@ -139,3 +139,25 @@ func TestWebhookSecretValidation(t *testing.T) {
 		t.Fatalf("expected 200 for valid webhook secret, got %d", okRec.Code)
 	}
 }
+
+func TestAdminPanelAndStats(t *testing.T) {
+	_, st, bot, _ := newTestRig(t)
+
+	if !bot.isAdmin(1001) || !bot.isAdmin(1002) || bot.isAdmin(9999) {
+		t.Fatalf("unexpected admin check behavior")
+	}
+
+	st.RegisterUser(2001, "courier14", "Алексей")
+	st.MarkReachedRef(2001)
+	st.RegisterUser(2002, "", "Максим")
+
+	summary := bot.renderAdminSummary()
+	if !strings.Contains(summary, "7TFNENS") || !strings.Contains(summary, "50.0%") {
+		t.Fatalf("unexpected admin summary: %s", summary)
+	}
+
+	details := bot.renderDetailedStats()
+	if !strings.Contains(details, "@courier14") || !strings.Contains(details, "Максим") {
+		t.Fatalf("expected recent users in detailed stats: %s", details)
+	}
+}
