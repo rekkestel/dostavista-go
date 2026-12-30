@@ -1,0 +1,11 @@
+# Binaries & build artifacts
+dostavista_fast
+dostavista_fast.exe
+*.exe
+*.out
+
+# Secrets & persistent runtime data
+.env
+data.json
+*.log
+/data/
